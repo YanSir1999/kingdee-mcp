@@ -2,7 +2,7 @@
 
 [English](README.en.md) | [中文](README.md)
 
-金蝶云星空（K3Cloud）MCP Server。通过 [Model Context Protocol](https://modelcontextprotocol.io/) 让 AI 助手（Cursor、Claude Desktop、Claude Code、Cline、Cherry Studio 等）用自然语言查询和操作金蝶 ERP。
+金蝶云星空（K3Cloud）MCP Server。通过 [Model Context Protocol](https://modelcontextprotocol.io/) 让 AI 助手（Cursor、Claude Desktop、Claude Code、Cline、Cherry Studio 等）用自然语言查询和操作金蝶 ERP。已验证部署通过
 
 ```
 AI 助手（Cursor / Claude / …）

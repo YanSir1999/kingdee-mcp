@@ -1,0 +1,24 @@
+services:
+  kingdee_mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: kingdee-mcp:local
+    container_name: kingdee-mcp
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # 容器内必须监听 0.0.0.0，否则外部无法访问
+      FASTMCP_HOST: 0.0.0.0
+      FASTMCP_PORT: ${FASTMCP_PORT:-8181}
+      MCP_MODE: ${MCP_MODE:-readonly}
+      MCP_ALLOWED_HOSTS: ${MCP_ALLOWED_HOSTS:-localhost:*,127.0.0.1:*}
+    ports:
+      - "${FASTMCP_PORT:-8181}:${FASTMCP_PORT:-8181}"
+    command:
+      - kingdee-mcp
+      - --transport
+      - sse
+      - --mode
+      - ${MCP_MODE:-readonly}
